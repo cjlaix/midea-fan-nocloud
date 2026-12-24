@@ -67,9 +67,31 @@ python midea_fan_setup.py check     # read-only, changes nothing
 python midea_fan_setup.py wifi      # sends your Wi-Fi details to the fan
 ```
 
-`wifi` may ask for your router's 2.4 GHz BSSID. On Windows, find it with
-`netsh wlan show networks mode=bssid`. If the fan isn't found, add the hotspot's gateway
-address: `check 172.31.254.250`.
+If the fan isn't found, add the hotspot's gateway address: `check 172.31.254.250`.
+
+**Finding your router's BSSID**
+
+`wifi` may ask for your router's 2.4 GHz BSSID, which looks like `aa:bb:cc:dd:ee:ff`. On Windows
+and Linux you can look it up while connected to the fan's hotspot.
+
+Windows:
+
+```
+netsh wlan show networks mode=bssid
+```
+
+Linux (NetworkManager):
+
+```
+nmcli -f SSID,BSSID,CHAN,SIGNAL dev wifi list
+```
+
+macOS: join your own Wi-Fi, then hold Option and click the Wi-Fi icon in the menu bar.
+
+Find your Wi-Fi name and copy the BSSID of the **2.4 GHz** entry (channel 1 to 13), not the 5 GHz one.
+Note the channel too, as `wifi` may ask for it. If there are several 2.4 GHz entries, such as with a mesh
+system, use the one with the strongest signal near the fan. On Windows, if your Wi-Fi isn't listed, click
+the Wi-Fi icon in the taskbar to rescan. If it mentions location permission, turn on Location services.
 
 **2. Get the token and key**
 
