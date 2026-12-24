@@ -80,6 +80,11 @@ python midea_fan_setup.py find
 python midea_fan_setup.py key 192.168.x.x
 ```
 
+> **Note: if it fails to get the token and key** ("The fan refused the key"), block the fan's internet
+> access in your router, reset the fan, wait for it to rejoin your Wi-Fi, then run `key` again.
+> On the Midea FS40, reset it by holding the power button for about 5 seconds until it beeps twice.
+> Leave the internet blocked afterwards.
+
 **3. Add it to Home Assistant**
 
 Install [Midea AC LAN](https://github.com/wuwentao/midea_ac_lan) from HACS, add the integration,
