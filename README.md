@@ -3,6 +3,8 @@
 Put a Midea or BUGU (布谷) Wi-Fi fan on your network and get the token and key that
 Home Assistant needs, with **no Midea app, no account and no Chinese phone number**.
 
+Tested on the **BUGU F1** and **Midea FS40**.
+
 > **All credit for the original work goes to [Bedz01](https://github.com/Bedz01).**
 > The app-free setup and the no-account key come from
 > [midea-ac-nocloud](https://github.com/Bedz01/midea-ac-nocloud), made for Midea air conditioners.
@@ -31,12 +33,12 @@ Leave the internet blocked afterwards.
 
 ## Tested on
 
-| Fan | Model | Subtype | Hotspot | Flags | `wifi` step | Key |
+| Fan | Model code | Subtype | Hotspot | Flags | `wifi` step | Key |
 |---|---|---|---|---|---|---|
-| BUGU | `BGF10000` | 15 | `bugu_fa_XXXX`, open, at `172.31.254.250` | `00 00` | Works | Accepted after blocking internet and pairing again |
-| Midea | `560011B3` | 0 | `midea_fa_XXXX`, at `192.168.1.1` | `bf 05` | Not supported (needs region/server fields) | Accepted after blocking internet and resetting |
+| BUGU F1 (布谷 BG-F1) | `BGF10000` | 15 | `bugu_fa_XXXX`, open, at `172.31.254.250` | `00 00` | Works | Accepted after blocking internet and pairing again |
+| Midea FS40 | `560011B3` | 0 | `midea_fa_XXXX`, at `192.168.1.1` | `bf 05` | Not supported (needs region/server fields) | Accepted after blocking internet and resetting |
 
-The Midea fan was already on Wi-Fi, so it only needed `find` and `key`. Only two fans have been
+The FS40 was already on Wi-Fi, so it only needed `find` and `key`. Only these two fans have been
 tested, so please open an issue with your results. Leave out your token, key, Wi-Fi details and
 full serial number.
 
