@@ -24,9 +24,16 @@ fans tested here, that key was **refused** while the fan had internet access, an
 after this:
 
 1. Block the fan's internet access in your router (keep local access).
-2. Reset the fan or put it back in pairing mode.
+2. Reset the fan or put it back in pairing mode (see below for the FS40).
 3. Get it back on your Wi-Fi.
 4. Run `key`.
+
+**Resetting the Midea FS40:** with its internet blocked, hold the power button for about 5 seconds until
+the buzzer beeps twice. Unplugging the fan and plugging it back in may do the same, but that hasn't been
+tested yet.
+
+This worked even though the FS40 had already been added to the Midea app and had been online, so you
+don't need a brand-new fan.
 
 The likely reason is that the module registers itself with Midea's cloud when it can reach it.
 Leave the internet blocked afterwards.
@@ -38,7 +45,7 @@ Leave the internet blocked afterwards.
 | BUGU F1 (布谷 BG-F1) | `BGF10000` | 15 | `bugu_fa_XXXX`, open, at `172.31.254.250` | `00 00` | Works | Accepted after blocking internet and pairing again |
 | Midea FS40 | `560011B3` | 0 | `midea_fa_XXXX`, at `192.168.1.1` | `bf 05` | Not supported (needs region/server fields) | Accepted after blocking internet and resetting |
 
-The FS40 was already on Wi-Fi, so it only needed `find` and `key`. Only these two fans have been
+The FS40 was already on Wi-Fi through the Midea app, so it only needed `find` and `key`. Only these two fans have been
 tested, so please open an issue with your results. Leave out your token, key, Wi-Fi details and
 full serial number.
 
