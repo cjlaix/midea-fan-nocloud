@@ -28,15 +28,29 @@ after this:
 3. Get it back on your Wi-Fi.
 4. Run `key`.
 
-**Resetting the Midea FS40:** with its internet blocked, hold the power button for about 5 seconds until
-the buzzer beeps twice. Unplugging the fan and plugging it back in may do the same, but that hasn't been
-tested yet.
+**Resetting the Midea FS40:**
+
+1. With its internet blocked, hold the power button for about 5 seconds until the buzzer beeps twice.
+2. Unplug the fan, then plug it back in. It rejoins your Wi-Fi by itself.
+3. Run `key` to get the token and key.
 
 This worked even though the FS40 had already been added to the Midea app and had been online, so you
 don't need a brand-new fan.
 
 The likely reason is that the module registers itself with Midea's cloud when it can reach it.
 Leave the internet blocked afterwards.
+
+## What to expect afterwards
+
+- **Short drops:** with its internet blocked, the fan's Wi-Fi module restarts about every 3 minutes. Home
+  Assistant shows the fan as unavailable for about 10 to 20 seconds each time, and a command sent during
+  a drop may not go through. Both fans tested here do this.
+- **Don't turn the internet back on:** when the FS40 got its internet access back, it refused its key
+  within minutes and stayed offline in Home Assistant.
+
+**To recover if that happens:** remove the fan from Home Assistant, block its internet, reset it as above,
+run `key` again and add it back with the new values. `key` prints a different token and key each time,
+which is normal.
 
 ## Tested on
 
@@ -104,7 +118,8 @@ python midea_fan_setup.py key 192.168.x.x
 
 > **Note: if it fails to get the token and key** ("The fan refused the key"), block the fan's internet
 > access in your router, reset the fan, wait for it to rejoin your Wi-Fi, then run `key` again.
-> On the Midea FS40, reset it by holding the power button for about 5 seconds until it beeps twice.
+> On the Midea FS40, reset it by holding the power button for about 5 seconds until it beeps twice, then
+> unplug it and plug it back in.
 > Leave the internet blocked afterwards.
 
 **3. Add it to Home Assistant**
@@ -115,6 +130,10 @@ choose manual setup and enter the values `key` printed. Give the fan a fixed IP 
 ## Troubleshooting
 
 - **"The fan refused the key"**: check the Wi-Fi name and password, then follow the four steps above.
+- **The fan goes unavailable every few minutes**: this is a side effect of blocking its internet. See
+  [What to expect afterwards](#what-to-expect-afterwards).
+- **It worked, then went offline and stayed offline**: check that its internet is still blocked, then
+  follow the recovery steps above.
 - **You changed your Wi-Fi name or password**: the key is made from them, so set the fan up again.
 - **"STOP: the module wants region/server fields"**: `wifi` can't set up this module yet. If the fan
   is already on your Wi-Fi, `key` may still work.
