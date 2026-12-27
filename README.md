@@ -5,6 +5,13 @@ Home Assistant needs, with **no Midea app, no account and no Chinese phone numbe
 
 Tested on the **BUGU F1** and **Midea FS40**.
 
+> [!WARNING]
+> **Do not turn the fan's internet access back on.** Its token and key will stop working, and you will have
+> to get a new token and key and add the fan to Home Assistant again.
+>
+> **The fan will constantly go offline for a few seconds.** With its internet blocked, it drops out about
+> every 3 minutes, then comes back by itself. See [What to expect afterwards](#what-to-expect-afterwards).
+
 > **All credit for the original work goes to [Bedz01](https://github.com/Bedz01).**
 > The app-free setup and the no-account key come from
 > [midea-ac-nocloud](https://github.com/Bedz01/midea-ac-nocloud), made for Midea air conditioners.
@@ -42,11 +49,12 @@ Leave the internet blocked afterwards.
 
 ## What to expect afterwards
 
-- **Short drops:** with its internet blocked, the fan's Wi-Fi module restarts about every 3 minutes. Home
+- **The fan constantly goes offline for a few seconds:** with its internet blocked, the fan's Wi-Fi module restarts about every 3 minutes. Home
   Assistant shows the fan as unavailable for about 10 to 20 seconds each time, and a command sent during
   a drop may not go through. Both fans tested here do this.
-- **Don't turn the internet back on:** when the FS40 got its internet access back, it refused its key
-  within minutes and stayed offline in Home Assistant.
+- **Do not turn the internet access back on:** the token and key stop working and you need new ones. When
+  the FS40 got its internet access back, it refused its key within minutes and stayed offline in Home
+  Assistant.
 
 **To recover if that happens:** remove the fan from Home Assistant, block its internet, reset it as above,
 run `key` again and add it back with the new values. `key` prints a different token and key each time,
